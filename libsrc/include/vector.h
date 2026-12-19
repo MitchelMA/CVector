@@ -125,6 +125,15 @@ void vector_push(vector_t* vec, void* elem);
  * @param elem
  */
 void vector_append(vector_t* vec, void* elem);
+
+/**
+ * Appends many elements to the end of the vector
+ * @param vec The vector that will be appended to
+ * @param count The amount of items in the elems list
+ * @elems elems The elements that will be added to the vector `vec`
+ */
+void vector_append_many(vector_t* vec, size_t count, void* elems);
+
 /**
  * Appends multiple elements to the end of the vector in the order that the elements are presented.
  */

@@ -178,10 +178,15 @@ void vector_push(vector_t* vec, void* elem)
 
 void vector_append(vector_t* vec, void* elem)
 {
-    INCREASE_CHECK(vec);
+    vector_append_many(vec, 1, elem);
+}
+
+void vector_append_many(vector_t* const vec, const size_t count, void* const elems)
+{
+    INCREASE_CHECK_AM(vec, count);
     uintptr_t addr = (uintptr_t) vec->start_addr + vec->elem_count * vec->elem_size;
-    memcpy((void*) addr, elem, vec->elem_size);
-    vec->elem_count++;
+    memcpy((void*) addr, elems, vec->elem_size * count);
+    vec->elem_count += count;
 }
 
 bool vector_insert_to(vector_t* vec, size_t index, void* elem)
